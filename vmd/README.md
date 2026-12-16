@@ -78,6 +78,48 @@ draw_interactions $interactions
 
 ```
 
+## `interface_selections.tcl`
+
+Perform interfacial contact calculation between two selections; and add calculated residue pairs into the graphics.
+
+```
+source interface_selections.tcl
+
+interface_selections --help
+
+Usage:
+  interface_selections -selA <expr> -selB <expr> [options]
+
+Options:
+  -selA <expr>        first selection (default: "chain A")
+  -selB <expr>        second selection (default: "chain B")
+  -nameA <label>      label for A in the report
+  -nameB <label>      label for B in the report
+  -mol <id>           molecule id (default: top)
+  -cutoff <A>         contact cutoff in Angstrom (default: 4.5)
+  -chainattr <kw>     chain keyword for reps (default: chain)
+  -heavy <0|1>        ignore hydrogens (default: 1)
+  -exclude-self <0|1> drop same-residue pairs (default: 1)
+  -outfile <path>     write the full summary to a file
+  -pairs <path>       write every atom contact as TSV
+  -quiet <0|1>        suppress console output (default: 0)
+  -reps <0|1>         append two representations (default: 1)
+  -table <n|all>      contact rows printed: 0, n closest, or all (default: 0)
+  -style <s>          representation style (default: Licorice)
+  -material <s>       representation material (default: AOChalky)
+  -color <s>          coloring method (default: Type)
+  -h                  print this help
+
+Examples:
+  interface_selections -selA protein -selB "resname LIG" -nameB ligand
+  interface_selections -selA "chain A and resid 1 to 120" \
+                       -selB "chain A and resid 121 to 250" -cutoff 5.0
+  interface_selections -selA protein -selB nucleic -table 10 -outfile dna.txt
+
+
+```
+
+
 ## `draw_label.tcl`
 Draw labels of selected residues with frame tracking. This can be useful when visualizing contacting residues around a specific selection.
 
